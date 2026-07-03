@@ -37,7 +37,7 @@ export const categories: CategoryInfo[] = [
   {
     slug: "torte",
     type: "individual",
-    nameHr: "Torte",
+    nameHr: "Standardne torte",
     nameEn: "Cakes",
     descriptionHr: "Raskošne torte za svaku posebnu prigodu",
     descriptionEn: "Luxurious cakes for every special occasion",

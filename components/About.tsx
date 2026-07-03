@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import AboutText from "./AboutText";
 
 const stripPhotos = [
   "/about_us/about3.jpg",
@@ -25,13 +26,7 @@ export default function About() {
               {t("title")}
             </h2>
             <div className="w-12 h-0.5 bg-gold mb-6 md:mb-8" />
-            <div className="space-y-4 text-brown-light leading-relaxed text-base md:text-lg">
-              <p>{t("p1")}</p>
-              <p>{t("p2")}</p>
-              <p>{t("p3")}</p>
-              <p>{t("p4")}</p>
-              <p>{t("p5")}</p>
-            </div>
+            <AboutText paragraphs={[t("p1"), t("p2"), t("p3"), t("p4"), t("p5")]} />
           </div>
 
           {/* Portrait photo */}
