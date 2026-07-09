@@ -44,13 +44,13 @@ export async function generateMetadata({
       : "Handcrafted pastries from Split, Croatia — entremets, cakes, petit fours and custom occasion cakes. Inspired by the Mediterranean.",
     openGraph: {
       siteName: "Škatula slatkog",
-      images: [{ url: "/pastries/skatula-mediterana/limone-di-dalmacija/image3.jpeg", width: 1200, height: 800, alt: "Škatula slatkog" }],
+      images: [{ url: "/about_us/about1.jpg", width: 1200, height: 800, alt: "Škatula slatkog" }],
       locale: hr ? "hr_HR" : "en_GB",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      images: ["/pastries/skatula-mediterana/limone-di-dalmacija/image3.jpeg"],
+      images: ["/about_us/about1.jpg"],
     },
     alternates: {
       languages: {

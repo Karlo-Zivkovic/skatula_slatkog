@@ -29,7 +29,7 @@ export async function generateMetadata({
       title,
       description,
       url: `${BASE}/${locale}`,
-      images: [{ url: "/pastries/skatula-mediterana/limone-di-dalmacija/image3.jpeg", width: 1200, height: 800, alt: "Škatula slatkog" }],
+      images: [{ url: "/about_us/about1.jpg", width: 1200, height: 800, alt: "Škatula slatkog" }],
     },
     alternates: {
       canonical: `${BASE}/${locale}`,

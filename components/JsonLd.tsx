@@ -6,7 +6,7 @@ export default function JsonLd() {
     url: "https://www.skatulaslatkog.com",
     telephone: "+385913463368",
     email: "skatulaslatkog@gmail.com",
-    image: "https://www.skatulaslatkog.com/pastries/skatula-mediterana/limone-di-dalmacija/image3.jpeg",
+    image: "https://www.skatulaslatkog.com/about_us/about1.jpg",
     priceRange: "€€",
     servesCuisine: ["Pastry", "Cakes", "Desserts"],
     description:
