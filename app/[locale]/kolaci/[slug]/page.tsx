@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import ImageGallery from '@/components/ImageLightbox';
@@ -7,6 +8,40 @@ import { categories } from '@/lib/categories';
 import AddToCart from '@/components/AddToCart';
 import InnerHeader from '@/components/InnerHeader';
 import Footer from '@/components/Footer';
+
+const BASE = 'https://www.skatulaslatkog.com';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; locale: string }>;
+}): Promise<Metadata> {
+  const { slug, locale } = await params;
+  const pastry = pastries.find((p) => p.slug === slug);
+  if (!pastry) return {};
+  const hr = locale === 'hr';
+  const name = hr ? pastry.nameHr : pastry.nameEn;
+  const description = hr
+    ? pastry.compositionHr
+    : (pastry.compositionEn ?? pastry.compositionHr);
+  return {
+    title: name,
+    description,
+    openGraph: {
+      title: name,
+      description,
+      url: `${BASE}/${locale}/kolaci/${slug}`,
+      images: [{ url: pastry.coverImage, alt: name }],
+    },
+    alternates: {
+      canonical: `${BASE}/${locale}/kolaci/${slug}`,
+      languages: {
+        hr: `${BASE}/hr/kolaci/${slug}`,
+        en: `${BASE}/en/kolaci/${slug}`,
+      },
+    },
+  };
+}
 
 export default async function PastryPage({
   params,

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
@@ -10,6 +11,38 @@ import InnerHeader from "@/components/InnerHeader";
 import Footer from "@/components/Footer";
 import BoxItemCard from "@/components/BoxItemCard";
 import PetitFoursBuilder from "@/components/PetitFoursBuilder";
+
+const BASE = "https://www.skatulaslatkog.com";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string; locale: string }>;
+}): Promise<Metadata> {
+  const { category: categorySlug, locale } = await params;
+  const category = categories.find((c) => c.slug === categorySlug);
+  if (!category) return {};
+  const hr = locale === "hr";
+  const name = hr ? category.nameHr : category.nameEn;
+  const description = hr ? category.descriptionHr : category.descriptionEn;
+  return {
+    title: name,
+    description,
+    openGraph: {
+      title: name,
+      description,
+      url: `${BASE}/${locale}/galerija/${categorySlug}`,
+      images: [{ url: category.coverImage, alt: name }],
+    },
+    alternates: {
+      canonical: `${BASE}/${locale}/galerija/${categorySlug}`,
+      languages: {
+        hr: `${BASE}/hr/galerija/${categorySlug}`,
+        en: `${BASE}/en/galerija/${categorySlug}`,
+      },
+    },
+  };
+}
 
 export default async function CategoryPage({
   params,

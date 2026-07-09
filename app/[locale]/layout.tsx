@@ -22,10 +22,44 @@ const inter = Inter({
   display: "block",
 });
 
-export const metadata: Metadata = {
-  title: "Škatula slatkog",
-  description: "Slastičarnica Škatula slatkog – ručno rađene slastice s ljubavlju",
-};
+const BASE = "https://www.skatulaslatkog.com";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const hr = locale === "hr";
+  return {
+    metadataBase: new URL(BASE),
+    title: {
+      default: hr
+        ? "Škatula slatkog | Slastičarnica Split"
+        : "Škatula slatkog | Pastry Shop Split",
+      template: "%s | Škatula slatkog",
+    },
+    description: hr
+      ? "Ručno rađene slastice iz Splita — entremeti, torte, petit fours i prigodne torte po narudžbi. Inspirirani Mediteranom i dalmatinskom tradicijom."
+      : "Handcrafted pastries from Split, Croatia — entremets, cakes, petit fours and custom occasion cakes. Inspired by the Mediterranean.",
+    openGraph: {
+      siteName: "Škatula slatkog",
+      images: [{ url: "/pastries/skatula-mediterana/limone-di-dalmacija/image3.jpeg", width: 1200, height: 800, alt: "Škatula slatkog" }],
+      locale: hr ? "hr_HR" : "en_GB",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: ["/pastries/skatula-mediterana/limone-di-dalmacija/image3.jpeg"],
+    },
+    alternates: {
+      languages: {
+        hr: `${BASE}/hr`,
+        en: `${BASE}/en`,
+      },
+    },
+  };
+}
 
 export default async function LocaleLayout({
   children,
