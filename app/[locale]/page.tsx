@@ -20,8 +20,8 @@ export async function generateMetadata({
     ? "Škatula slatkog | Slastičarnica Split"
     : "Škatula slatkog | Pastry Shop Split";
   const description = hr
-    ? "Ručno rađene slastice iz Splita — entremeti, torte, petit fours i prigodne torte po narudžbi. Inspirirani Mediteranom i dalmatinskom tradicijom."
-    : "Handcrafted pastries from Split, Croatia — entremets, cakes, petit fours and custom occasion cakes. Inspired by the Mediterranean and Dalmatian tradition.";
+    ? "Ručno rađene slastice iz Splita — entremeti, torte, petit fours i prigodne torte po narudžbi."
+    : "Handcrafted pastries from Split — entremets, cakes, petit fours and custom occasion cakes.";
   return {
     title,
     description,
@@ -29,6 +29,7 @@ export async function generateMetadata({
       title,
       description,
       url: `${BASE}/${locale}`,
+      siteName: "Škatula slatkog",
       images: [{ url: "/about_us/about1.jpg", width: 1200, height: 800, alt: "Škatula slatkog" }],
     },
     alternates: {

@@ -40,8 +40,8 @@ export async function generateMetadata({
       template: "%s | Škatula slatkog",
     },
     description: hr
-      ? "Ručno rađene slastice iz Splita — entremeti, torte, petit fours i prigodne torte po narudžbi. Inspirirani Mediteranom i dalmatinskom tradicijom."
-      : "Handcrafted pastries from Split, Croatia — entremets, cakes, petit fours and custom occasion cakes. Inspired by the Mediterranean.",
+      ? "Ručno rađene slastice iz Splita — entremeti, torte, petit fours i prigodne torte po narudžbi."
+      : "Handcrafted pastries from Split — entremets, cakes, petit fours and custom occasion cakes.",
     openGraph: {
       siteName: "Škatula slatkog",
       images: [{ url: "/about_us/about1.jpg", width: 1200, height: 800, alt: "Škatula slatkog" }],
