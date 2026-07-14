@@ -74,8 +74,8 @@ export default function InquiryPage({ locale }: { locale: string }) {
           </h1>
           <p className="text-brown-light mb-8">
             {hr
-              ? "Hvala! Javit ćemo Vam se što prije za dogovor oko narudžbe."
-              : "Thank you! We will contact you as soon as possible to arrange your order."}
+              ? "Hvala! Javit ćemo Vam se što prije za dogovor oko Vašeg upita."
+              : "Thank you! We will contact you as soon as possible to discuss your inquiry."}
           </p>
           <Link
             href="/"
