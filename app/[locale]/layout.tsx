@@ -53,6 +53,7 @@ export async function generateMetadata({
       images: ["/about_us/about1.jpg"],
     },
     alternates: {
+      canonical: `${BASE}/${locale}`,
       languages: {
         hr: `${BASE}/hr`,
         en: `${BASE}/en`,
