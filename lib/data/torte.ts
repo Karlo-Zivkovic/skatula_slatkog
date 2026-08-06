@@ -57,9 +57,9 @@ const torte: Pastry[] = [
     compositionEn:
       "Date, almond and coconut base · Chocolate layer · Blueberry layer · Raspberry layer",
     ingredientsHr:
-      "Badem, datulje, kokos listići, indijski orasi, kakao, med, kokos ulje, borovnica pire, malina pire, limun",
+      "Badem, datulje, kokos listići, indijski orasi, kakao, invertni šećer, kokos ulje, borovnica pire, malina pire, limun",
     ingredientsEn:
-      "Almonds, dates, coconut flakes, cashews, cocoa, honey, coconut oil, blueberry purée, raspberry purée, lemon",
+      "Almonds, dates, coconut flakes, cashews, cocoa, invert sugar, coconut oil, blueberry purée, raspberry purée, lemon",
     allergensHr: "Orašasti plodovi. Može sadržavati gluten u tragovima",
     allergensEn: "Nuts. May contain traces of gluten",
     price: 70.0,
@@ -103,15 +103,18 @@ const torte: Pastry[] = [
     category: "torte",
     nameHr: "Lilly's Delight",
     nameEn: "Lilly's Delight",
-    compositionHr: "Biskvit · Malina curd · Confit maline · Tučeni bijeli ganache",
+    compositionHr:
+      "Biskvit · Malina curd · Confit maline · Tučeni bijeli ganache",
     compositionEn:
       "Sponge · Raspberry curd · Raspberry confit · Whipped white ganache",
     ingredientsHr:
       "Jaja, šećer, brašno, mlijeko, mahuna vanilije, pire od maline, pektin, limun, želatina, vrhnje 35%mm, čokolada, maslac",
     ingredientsEn:
       "Eggs, sugar, flour, milk, vanilla pod, raspberry purée, pectin, lemon, gelatine, 35% whipping cream, chocolate, butter",
-    allergensHr: "Jaja, gluten, mlijeko i mliječni proizvodi. Može sadržavati orašaste plodove u tragovima",
-    allergensEn: "Eggs, gluten, milk and dairy products. May contain traces of nuts",
+    allergensHr:
+      "Jaja, gluten, mlijeko i mliječni proizvodi. Može sadržavati orašaste plodove u tragovima",
+    allergensEn:
+      "Eggs, gluten, milk and dairy products. May contain traces of nuts",
     price: 70.0,
     coverImage: "/pastries/torte/lilly/image1.jpeg",
     images: [
@@ -133,8 +136,10 @@ const torte: Pastry[] = [
       "Jaja, šećer, brašno, kakao, ulje, mlijeko, čokolada, želatina, vrhnje 35%mm, naranča pire, maslac",
     ingredientsEn:
       "Eggs, sugar, flour, cocoa, oil, milk, chocolate, gelatine, 35% whipping cream, orange purée, butter",
-    allergensHr: "Mlijeko i mliječni proizvodi, gluten, jaja. Može sadržavati orašaste plodove u tragovima",
-    allergensEn: "Milk and dairy products, gluten, eggs. May contain traces of nuts",
+    allergensHr:
+      "Mlijeko i mliječni proizvodi, gluten, jaja. Može sadržavati orašaste plodove u tragovima",
+    allergensEn:
+      "Milk and dairy products, gluten, eggs. May contain traces of nuts",
     price: 65.0,
     coverImage: "/pastries/torte/orange-62/image1.jpeg",
     objectPosition: "center 55%",
@@ -155,8 +160,10 @@ const torte: Pastry[] = [
       "Jaja, šećer, brašno, kakao, čokolada, ulje, mlijeko, želatina, bijeli rum, vrhnje 35%mm",
     ingredientsEn:
       "Eggs, sugar, flour, cocoa, chocolate, oil, milk, gelatine, white rum, 35% whipping cream",
-    allergensHr: "Mlijeko i mliječni proizvodi, jaja, gluten. Može sadržavati orašaste plodove u tragovima",
-    allergensEn: "Milk and dairy products, eggs, gluten. May contain traces of nuts",
+    allergensHr:
+      "Mlijeko i mliječni proizvodi, jaja, gluten. Može sadržavati orašaste plodove u tragovima",
+    allergensEn:
+      "Milk and dairy products, eggs, gluten. May contain traces of nuts",
     price: 55.0,
     coverImage: "/pastries/torte/stracciatella/image1.jpeg",
     images: [
