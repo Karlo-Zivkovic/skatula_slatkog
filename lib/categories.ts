@@ -1,4 +1,9 @@
-export type CategoryType = "box" | "individual" | "collection" | "showcase";
+export type CategoryType =
+  | "box"
+  | "individual"
+  | "collection"
+  | "showcase"
+  | "seasonal";
 
 export interface CategoryInfo {
   slug: string;
@@ -13,6 +18,17 @@ export interface CategoryInfo {
 }
 
 export const categories: CategoryInfo[] = [
+  {
+    slug: "bozicna-skatula",
+    type: "seasonal",
+    nameHr: "Božićna Škatula",
+    nameEn: "Christmas Box",
+    descriptionHr: "10 vrsta suhih slastica + dodatak · 1 kg · 45 €",
+    descriptionEn: "10 kinds of biscuits and cookies + a special extra · 1 kg · €45",
+    gradient: "linear-gradient(135deg, #7A1F1F 0%, #3B0D0D 100%)",
+    coverImage: "/pastries/bozicna-skatula/box1.jpg",
+    coverImagePosition: "center 60%",
+  },
   {
     slug: "skatula-mediterana",
     type: "box",
@@ -91,3 +107,7 @@ export const categories: CategoryInfo[] = [
     coverImagePosition: "center 65%",
   },
 ];
+
+/** Regular categories shown in the homepage grid (seasonal ones get a banner). */
+export const gridCategories = categories.filter((c) => c.type !== "seasonal");
+export const seasonalCategories = categories.filter((c) => c.type === "seasonal");

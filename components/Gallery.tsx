@@ -1,7 +1,7 @@
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
-import { categories } from '@/lib/categories';
+import { gridCategories, seasonalCategories } from '@/lib/categories';
 import { pastries } from '@/lib/pastries';
 import { boxes } from '@/lib/boxes';
 
@@ -28,9 +28,14 @@ export default function Gallery() {
           <div className="w-12 h-0.5 bg-gold mx-auto mt-6" />
         </div>
 
+        {/* Seasonal banner(s) */}
+        {seasonalCategories.map((cat) => (
+          <SeasonalBanner key={cat.slug} slug={cat.slug} coverImage={cat.coverImage} hr={locale === 'hr'} />
+        ))}
+
         {/* Row 1: 2 large cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-          {categories.slice(0, 2).map((cat) => (
+          {gridCategories.slice(0, 2).map((cat) => (
             <CategoryCard
               key={cat.slug}
               cat={{
@@ -51,7 +56,7 @@ export default function Gallery() {
 
         {/* Row 2: 3 smaller cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {categories.slice(2).map((cat) => (
+          {gridCategories.slice(2).map((cat) => (
             <CategoryCard
               key={cat.slug}
               cat={{
@@ -120,6 +125,49 @@ function CategoryCard({
         <p className="text-white/70 text-sm max-h-0 overflow-hidden group-hover:max-h-10 transition-all duration-300">
           {cat.description}
         </p>
+      </div>
+    </Link>
+  );
+}
+
+function SeasonalBanner({ slug, coverImage, hr }: { slug: string; coverImage: string; hr: boolean }) {
+  return (
+    <Link
+      href={`/galerija/${slug}`}
+      className="group relative mb-6 flex flex-col md:flex-row overflow-hidden rounded-2xl shadow-lg"
+      style={{ background: 'linear-gradient(135deg, #7A1F1F 0%, #3B0D0D 100%)' }}
+    >
+      <div className="relative z-10 flex flex-col justify-center p-7 md:p-10 md:w-1/2 text-white">
+        <p className="text-gold-light text-xs uppercase tracking-[0.3em] mb-3">
+          {hr ? 'Blagdanska ponuda' : 'Holiday offer'}
+        </p>
+        <h3 className="font-display text-4xl md:text-5xl leading-tight mb-3">
+          {hr ? 'Božić stiže u Škatulu slatkog' : 'Christmas comes to Škatula slatkog'}
+        </h3>
+        <p className="text-white/80 text-sm md:text-base mb-6 max-w-md">
+          {hr
+            ? 'Božićna Škatula s 10 vrsta suhih slastica i karamelom kao posebnim dodatkom, uz našu božićnu kolekciju petit foursa.'
+            : 'A Christmas Box of 10 kinds of biscuits and cookies with caramel as a special extra, plus our Christmas petit fours collection.'}
+        </p>
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="bg-gold text-white px-5 py-2 rounded-full text-sm font-semibold shadow">
+            1 kg · 45 €
+          </span>
+          <span className="text-gold-light text-sm uppercase tracking-widest group-hover:translate-x-1 transition-transform">
+            {hr ? 'Pogledaj ponudu' : 'See the offer'} →
+          </span>
+        </div>
+      </div>
+      <div className="relative h-64 md:h-auto md:min-h-80 md:w-1/2">
+        <Image
+          src={coverImage}
+          alt={hr ? 'Božićna Škatula' : 'Christmas Box'}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          style={{ objectPosition: 'center 60%' }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-[#5a1616]/60 to-transparent" />
       </div>
     </Link>
   );

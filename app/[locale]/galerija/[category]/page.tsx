@@ -11,6 +11,8 @@ import InnerHeader from "@/components/InnerHeader";
 import Footer from "@/components/Footer";
 import BoxItemCard from "@/components/BoxItemCard";
 import PetitFoursBuilder from "@/components/PetitFoursBuilder";
+import ImageGallery from "@/components/ImageLightbox";
+import { bozicnaSkatula, WHATSAPP_URL } from "@/lib/data/bozicna-skatula";
 
 const BASE = "https://www.skatulaslatkog.com";
 
@@ -102,6 +104,7 @@ export default async function CategoryPage({
         {category.type === "showcase" && (
           <ShowcasePage categorySlug={categorySlug} locale={locale} />
         )}
+        {category.type === "seasonal" && <SeasonalPage locale={locale} />}
       </div>
       <Footer />
     </main>
@@ -362,3 +365,128 @@ function ShowcasePage({ categorySlug: _categorySlug, locale }: { categorySlug: s
   );
 }
 
+
+// ─── Seasonal page (Božićna Škatula) ─────────────────────────────────────────
+
+function SeasonalPage({ locale }: { locale: string }) {
+  const hr = locale === "hr";
+  const b = bozicnaSkatula;
+
+  return (
+    <div>
+      {/* Intro + price + contents */}
+      <div className="grid md:grid-cols-2 gap-10 md:gap-14 mb-14 md:mb-20">
+        <div>
+          <p className="text-gold text-sm uppercase tracking-[0.3em] mb-3">
+            ✨ {hr ? "Božić stiže u Škatulu slatkog" : "Christmas comes to Škatula slatkog"} ✨
+          </p>
+          <p className="text-brown-light text-base md:text-lg leading-relaxed mb-6">
+            {hr ? b.introHr : b.introEn} 🤍
+          </p>
+          <div className="inline-flex items-center gap-3 bg-gold text-white px-6 py-3 rounded-full shadow-md mb-4">
+            <span className="text-sm uppercase tracking-widest">{b.weightLabel}</span>
+            <span className="text-2xl font-semibold">{b.price} €</span>
+          </div>
+          <p className="text-sm text-brown-light mb-1">
+            {hr ? b.limitedHr : b.limitedEn}
+          </p>
+          <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
+            <AddToCart
+              slug={b.slug}
+              nameHr="Božićna Škatula (1 kg)"
+              nameEn="Christmas Box (1 kg)"
+              price={b.price}
+              coverImage={b.boxImages[0]}
+              category={b.slug}
+            />
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#25D366] text-white text-xs uppercase tracking-widest px-6 py-2 rounded-full hover:opacity-90 transition-opacity"
+            >
+              {hr ? "Naruči na WhatsApp" : "Order on WhatsApp"}
+            </a>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl shadow-sm p-6 md:p-8">
+          <h2 className="font-display text-3xl md:text-4xl text-brown mb-2">
+            {hr ? "Što je u škatuli" : "What's in the box"}
+          </h2>
+          <div className="w-10 h-0.5 bg-gold mb-5" />
+          <p className="text-xs text-gold uppercase tracking-widest mb-3">
+            {hr ? "10 vrsta suhih slastica + dodatak" : "10 kinds of biscuits and cookies + a special extra"}
+          </p>
+          <ol className="space-y-2 mb-5">
+            {b.contents.map((item, i) => (
+              <li key={i} className="flex gap-3 text-brown">
+                <span className="text-gold font-semibold tabular-nums w-5 shrink-0">{i + 1}.</span>
+                <span>{hr ? item.hr : item.en}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="border-t border-gold/20 pt-4 text-sm text-brown-light">
+            🎁 {hr ? b.extraHr : b.extraEn}
+          </p>
+        </div>
+      </div>
+
+      {/* Box photos */}
+      <SectionTitle title={hr ? "Božićna Škatula" : "The Christmas Box"} />
+      <ImageGallery
+        images={b.boxImages}
+        name={hr ? "Božićna Škatula" : "Christmas Box"}
+        className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14 md:mb-20"
+      />
+
+      {/* Petit fours */}
+      <SectionTitle title={`✨ ${hr ? b.petitFours.titleHr : b.petitFours.titleEn} ✨`} />
+      <div className="max-w-2xl space-y-3 mb-5 text-brown-light">
+        {(hr ? b.petitFours.textHr : b.petitFours.textEn).map((para, i) => (
+          <p key={i}>{para}</p>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-6 md:mb-8">
+        <p className="text-brown font-medium">
+          {hr ? b.petitFours.availableHr : b.petitFours.availableEn}
+        </p>
+        <Link
+          href="/galerija/petit-fours"
+          className="text-gold text-sm uppercase tracking-widest hover:underline"
+        >
+          {hr ? "Pogledaj cijene petit foursa" : "See petit fours prices"} →
+        </Link>
+      </div>
+      <ImageGallery
+        images={b.petitFours.images}
+        name="Petit fours"
+        className="grid grid-cols-3 gap-2 md:gap-4 mb-14 md:mb-20"
+      />
+
+      {/* Workshop */}
+      <SectionTitle title={hr ? "Iz naše božićne radionice" : "From our Christmas workshop"} />
+      <ImageGallery
+        images={b.workshopImages}
+        name={hr ? "Božićna radionica" : "Christmas workshop"}
+        className="columns-2 lg:columns-3 gap-4"
+        imageClassName="break-inside-avoid mb-4"
+      />
+
+      <p className="mt-14 text-center font-display text-2xl md:text-3xl text-brown">
+        {hr
+          ? "Škatula slatkog – bokun tradicije u svakoj slastici. 🤍"
+          : "Škatula slatkog – a little piece of tradition in every sweet. 🤍"}
+      </p>
+    </div>
+  );
+}
+
+function SectionTitle({ title }: { title: string }) {
+  return (
+    <>
+      <h2 className="font-display text-3xl md:text-4xl text-brown mb-2">{title}</h2>
+      <div className="w-10 h-0.5 bg-gold mb-6 md:mb-8" />
+    </>
+  );
+}

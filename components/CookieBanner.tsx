@@ -1,16 +1,36 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!localStorage.getItem('cookie_consent')) {
       setVisible(true);
     }
   }, []);
+
+  // Expose the banner's height so other bottom-fixed bars (e.g. the petit fours
+  // selection bar) can sit above it instead of being hidden underneath.
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = ref.current;
+    if (!visible || !el) {
+      root.style.removeProperty('--cookie-banner-h');
+      return;
+    }
+    const update = () => root.style.setProperty('--cookie-banner-h', `${el.offsetHeight}px`);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty('--cookie-banner-h');
+    };
+  }, [visible]);
 
   function respond(choice: 'accepted' | 'declined') {
     localStorage.setItem('cookie_consent', choice);
@@ -21,7 +41,7 @@ export default function CookieBanner() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-brown border-t border-white/10 px-6 py-4">
+    <div ref={ref} className="fixed bottom-0 left-0 right-0 z-50 bg-brown border-t border-white/10 px-6 py-4">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <p className="text-sm text-cream/80 leading-relaxed">
           Koristimo kolačiće za analizu posjeta putem Google Analyticsa.{' '}

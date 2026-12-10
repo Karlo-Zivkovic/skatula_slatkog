@@ -79,7 +79,7 @@ export default function PetitFoursBuilder({
   }
 
   return (
-    <div className="pb-32">
+    <div className="pb-[calc(8rem+var(--cookie-banner-h,0px))]">
       {/* Toast notification */}
       {added && (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-brown text-cream px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 animate-fade-in">
@@ -222,7 +222,7 @@ export default function PetitFoursBuilder({
       </div>
 
       {/* Sticky bottom bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-brown border-t border-white/10 px-4 py-3 shadow-2xl">
+      <div className="fixed bottom-[var(--cookie-banner-h,0px)] left-0 right-0 z-40 bg-brown border-t border-white/10 px-4 py-3 shadow-2xl">
         <div className="max-w-6xl mx-auto flex items-center gap-4">
           <div className="flex-1">
             <div className="flex justify-between text-xs text-cream/60 mb-1">
