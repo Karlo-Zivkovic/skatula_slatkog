@@ -158,7 +158,7 @@ function SeasonalBanner({ slug, coverImage, hr }: { slug: string; coverImage: st
           </span>
         </div>
       </div>
-      <div className="relative h-64 md:h-auto md:min-h-80 md:w-1/2">
+      <div className="relative h-64 md:h-auto md:min-h-80 md:w-1/2 overflow-hidden">
         <Image
           src={coverImage}
           alt={hr ? 'Božićna Škatula' : 'Christmas Box'}
