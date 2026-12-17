@@ -33,7 +33,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const stored = localStorage.getItem("inquiry-cart");
     if (stored) {
-      try { setItems(JSON.parse(stored)); } catch {}
+      try {
+        // Cake slices are no longer sold — drop any left in previously saved carts
+        const saved: CartItem[] = JSON.parse(stored);
+        setItems(saved.filter((i) => i.priceNote !== "feta"));
+      } catch {}
     }
     setHydrated(true);
   }, []);

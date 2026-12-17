@@ -416,7 +416,7 @@ function SeasonalPage({ locale }: { locale: string }) {
           </h2>
           <div className="w-10 h-0.5 bg-gold mb-5" />
           <p className="text-xs text-gold uppercase tracking-widest mb-3">
-            {hr ? "10 vrsta suhih slastica + dodatak" : "10 kinds of biscuits and cookies + a special extra"}
+            {hr ? "12 vrsta suhih slastica + dodatak" : "12 kinds of biscuits and cookies + a special extra"}
           </p>
           <ol className="space-y-2 mb-5">
             {b.contents.map((item, i) => (

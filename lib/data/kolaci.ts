@@ -2,42 +2,10 @@ import type { Pastry } from "../pastries";
 import { boxItemToPastry } from "../boxes";
 import skatulaMediterana from "./skatula-mediterana";
 import zlatnaSkatula from "./zlatna-skatula";
-import torte from "./torte";
 
 const sm = (slug: string) =>
   skatulaMediterana.items.find((i) => i.slug === slug)!;
 const zs = (slug: string) => zlatnaSkatula.items.find((i) => i.slug === slug)!;
-const t = (slug: string) => torte.find((p) => p.slug === slug)!;
-
-function torteFeta(
-  torteSlug: string,
-  fetaSlug: string,
-  price: number,
-  coverImage: string,
-  images: string[],
-  objectPosition?: string
-): Pastry {
-  const src = t(torteSlug);
-  return {
-    slug: fetaSlug,
-    category: "kolaci",
-    nameHr: src.nameHr,
-    nameEn: src.nameEn,
-    compositionHr: src.compositionHr,
-    compositionEn: src.compositionEn,
-    ingredientsHr: src.ingredientsHr,
-    ingredientsEn: src.ingredientsEn,
-    allergensHr: src.allergensHr,
-    allergensEn: src.allergensEn,
-    isGlutenFree: src.isGlutenFree,
-    isVegan: src.isVegan,
-    price,
-    priceNote: "feta",
-    coverImage,
-    images,
-    objectPosition,
-  };
-}
 
 const kolaci: Pastry[] = [
   {
@@ -99,14 +67,6 @@ const kolaci: Pastry[] = [
   }),
   boxItemToPastry(zs("bracki-hrap")),
   boxItemToPastry(zs("noisette-royal")),
-  // ── Torte fete (single source of truth: torte.ts) ────────────────────────────
-  torteFeta("imperial-pistacio", "imperial-pistacio-feta", 5.5, "/pastries/torte/imperial-pistacio/image3.jpeg", ["/pastries/torte/imperial-pistacio/image3.jpeg"], "center 25%"),
-  torteFeta("stracciatella",     "stracciatella-feta",     3.8, "/pastries/torte/stracciatella/image3.jpeg",     ["/pastries/torte/stracciatella/image3.jpeg"],     "center 42%"),
-  torteFeta("tonka-royal",       "tonka-royal-feta",       5.3, "/pastries/torte/tonka-royal/image2.jpeg",       ["/pastries/torte/tonka-royal/image2.jpeg"],       "center 37%"),
-  torteFeta("cheesecake",        "cheesecake-feta",        4.2, "/pastries/torte/cheesecake/image4.jpeg",        ["/pastries/torte/cheesecake/image4.jpeg"]),
-  torteFeta("lilly",             "lillys-delight-feta",    5.3, "/pastries/torte/lilly/image5.jpeg",             ["/pastries/torte/lilly/image5.jpeg", "/pastries/torte/lilly/image4.jpeg"], "center 60%"),
-  torteFeta("orange-62",         "orange-62-feta",         4.6, "/pastries/torte/orange-62/image3.jpeg",         ["/pastries/torte/orange-62/image3.jpeg"],         "center 60%"),
-  torteFeta("coko-prestige",     "coko-prestige-feta",     5.2, "/pastries/torte/coko-prestige/image3.jpeg",     ["/pastries/torte/coko-prestige/image3.jpeg"]),
 ];
 
 export default kolaci;

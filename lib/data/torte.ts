@@ -90,7 +90,6 @@ const torte: Pastry[] = [
     allergensHr: "Mlijeko i mliječni proizvodi, jaja, gluten, orašasti plodovi",
     allergensEn: "Milk and dairy products, eggs, gluten, nuts",
     price: 78.0,
-    priceNote: "torta | monoporcija 5,30 €",
     coverImage: "/pastries/torte/imperial-pistacio/image1.jpeg",
     images: [
       "/pastries/torte/imperial-pistacio/image1.jpeg",

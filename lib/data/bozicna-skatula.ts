@@ -26,6 +26,8 @@ export const bozicnaSkatula = {
     { hr: "Keksići od maka i limuna", en: "Poppy seed and lemon cookies" },
     { hr: "Gingerbread kuglice", en: "Gingerbread balls" },
     { hr: "Čokoladna salama", en: "Chocolate salami" },
+    { hr: "Medene kocke", en: "Honey squares" },
+    { hr: "Prstenovi s royal icingom", en: "Ring cookies with royal icing" },
   ],
   extraHr: "Poseban dodatak: karamel u zasebnoj posudici, uključen u kutiju.",
   extraEn: "A special extra: caramel in a separate little pot, included in the box.",
